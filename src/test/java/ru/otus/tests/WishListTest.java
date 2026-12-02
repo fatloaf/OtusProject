@@ -13,20 +13,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Тесты управления списками желаний.
- * <p>
- * Проверяется критичная функциональность №3 — создание и удаление
- * списков желаний. Тесты выполняются под основным пользователем,
- * данные изолируются уникальными названиями списков.
- */
 @DisplayName("Списки желаний")
 class WishListTest extends BaseTest {
 
-    /**
-     * Созданный список появляется на странице «Мои списки желаний»
-     * с указанным названием, описанием и нулевым количеством подарков.
-     */
     @Test
     @DisplayName("Создание нового списка желаний")
     void createWishList() {
@@ -47,9 +36,6 @@ class WishListTest extends BaseTest {
                 "У нового списка должно отображаться 0 подарков");
     }
 
-    /**
-     * Удалённый список исчезает со страницы «Мои списки желаний».
-     */
     @Test
     @DisplayName("Удаление списка желаний")
     void deleteWishList() {

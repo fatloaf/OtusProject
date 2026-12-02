@@ -18,17 +18,9 @@ import org.openqa.selenium.WebDriver;
 
 import ru.otus.driver.DriverManager;
 
-/**
- * JUnit-расширение: логирование жизненного цикла тестов
- * и снятие скриншота при падении теста.
- * <p>
- * Скриншот снимается сразу после завершения тестового метода
- * (до закрытия браузера в @AfterEach) и сохраняется в {@code target/screenshots}.
- */
 public class TestListener implements TestWatcher, AfterTestExecutionCallback {
 
     private static final Logger LOG = LogManager.getLogger(TestListener.class);
-
     private static final Path SCREENSHOT_DIR = Paths.get("target", "screenshots");
 
     @Override
@@ -47,7 +39,6 @@ public class TestListener implements TestWatcher, AfterTestExecutionCallback {
 
     @Override
     public void testFailed(ExtensionContext context, Throwable cause) {
-        // Скриншот уже снят в afterTestExecution, пока браузер открыт.
     }
 
     @Override
@@ -60,16 +51,10 @@ public class TestListener implements TestWatcher, AfterTestExecutionCallback {
         LOG.warn("Тест ПРЕРВАН: {}", context.getDisplayName());
     }
 
-    /**
-     * Делает скриншот текущего состояния браузера и сохраняет его на диск.
-     *
-     * @param context контекст упавшего теста
-     */
     private void takeScreenshot(ExtensionContext context) {
         try {
             WebDriver driver = DriverManager.getDriver();
             if (!(driver instanceof TakesScreenshot takesScreenshot)) {
-                LOG.warn("Скриншот недоступен: драйвер не поддерживает снимки экрана");
                 return;
             }
             Files.createDirectories(SCREENSHOT_DIR);
@@ -83,12 +68,6 @@ public class TestListener implements TestWatcher, AfterTestExecutionCallback {
         }
     }
 
-    /**
-     * Убирает из имени теста недопустимые для имени файла символы.
-     *
-     * @param name исходное имя
-     * @return безопасное имя файла
-     */
     private String sanitize(String name) {
         return name.replaceAll("[^A-Za-zА-Яа-я0-9_.-]", "_");
     }

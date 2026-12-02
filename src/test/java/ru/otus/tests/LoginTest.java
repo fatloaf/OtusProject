@@ -5,23 +5,13 @@ import org.junit.jupiter.api.Test;
 
 import ru.otus.page.LoginPage;
 import ru.otus.page.WishListsPage;
-import ru.otus.page.component.NavBar;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Тесты авторизации в приложении WishList.
- * <p>
- * Проверяется критичная функциональность №1 — вход в систему.
- */
 @DisplayName("Авторизация")
 class LoginTest extends BaseTest {
 
-    /**
-     * Успешная авторизация зарегистрированного пользователя
-     * перенаправляет на страницу «Мои списки желаний».
-     */
     @Test
     @DisplayName("Успешный вход зарегистрированного пользователя")
     void successfulLogin() {
@@ -34,10 +24,6 @@ class LoginTest extends BaseTest {
         assertTrue(wishListsPage.navBar().isLoggedIn(), "В шапке не появилась кнопка «Выйти»");
     }
 
-    /**
-     * Вход с неверным паролем невозможен: приложение показывает ошибку
-     * и не перенаправляет пользователя в личный кабинет.
-     */
     @Test
     @DisplayName("Вход с неверным паролем — ошибка")
     void loginWithWrongPasswordShowsError() {

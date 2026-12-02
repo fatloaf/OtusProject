@@ -10,7 +10,6 @@
     <packaging>jar</packaging>
 
     <name>Wishlist Autotests</name>
-    <description>Автотесты приложения WishList (Page Object, JUnit 5, Selenium, Log4j2, WebDriverManager)</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -21,36 +20,28 @@
         <selenium.version>4.23.0</selenium.version>
         <webdrivermanager.version>5.9.2</webdrivermanager.version>
         <log4j.version>2.23.1</log4j.version>
-        <lombok.version>1.18.46</lombok.version>
         <surefire.version>3.2.5</surefire.version>
     </properties>
 
     <dependencies>
-        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Selenium WebDriver -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- WebDriverManager: автоматическое управление драйверами браузеров -->
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
             <version>${webdrivermanager.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Log4j2: логирование -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
@@ -63,8 +54,6 @@
             <version>${log4j.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Lombok не используется: проект собирается на JDK без аннотаций Lombok -->
     </dependencies>
 
     <build>

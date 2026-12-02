@@ -19,33 +19,17 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import ru.otus.config.TestConfig;
 
-/**
- * Фабрика WebDriver'ов.
- * <p>
- * Отвечает за создание локального или удалённого (Selenium Grid / Selenoid)
- * драйвера выбранного браузера. Управление локальными драйверами выполняет
- * <b>WebDriverManager</b>: он сам скачивает и настраивает драйвер под
- * установленную версию браузера.
- * <p>
- * Кроссбраузерность: браузер задаётся свойством {@code browser}
- * (chrome | firefox | edge), удалённый запуск — свойством {@code remote.url}.
- */
 public final class WebDriverFactory {
 
     private static final Logger LOG = LogManager.getLogger(WebDriverFactory.class);
 
     private final TestConfig config = TestConfig.INSTANCE;
 
-    /**
-     * Создаёт настроенный WebDriver в соответствии с конфигурацией.
-     *
-     * @return готовый к работе WebDriver
-     */
     public WebDriver createDriver() {
         BrowserType browser = BrowserType.fromString(config.browser());
         String remoteUrl = config.remoteUrl();
 
-        if (remoteUrl != null && !remoteUrl.isBlank()) {
+        if (!remoteUrl.isBlank()) {
             LOG.info("Создание удалённого WebDriver: браузер={}, remote={}", browser, remoteUrl);
             return createRemoteDriver(browser, remoteUrl);
         }
@@ -54,12 +38,6 @@ public final class WebDriverFactory {
         return createLocalDriver(browser);
     }
 
-    /**
-     * Создаёт локальный драйвер; WebDriverManager обеспечивает нужную версию драйвера.
-     *
-     * @param browser тип браузера
-     * @return локальный WebDriver
-     */
     private WebDriver createLocalDriver(BrowserType browser) {
         switch (browser) {
             case CHROME -> {
@@ -86,13 +64,6 @@ public final class WebDriverFactory {
         }
     }
 
-    /**
-     * Создаёт RemoteWebDriver для запуска на Selenium Grid / Selenoid.
-     *
-     * @param browser  тип браузера
-     * @param remoteUrl адрес удалённого сервера Selenium
-     * @return RemoteWebDriver
-     */
     private WebDriver createRemoteDriver(BrowserType browser, String remoteUrl) {
         MutableCapabilities capabilities = switch (browser) {
             case CHROME -> chromeOptions();
@@ -108,11 +79,6 @@ public final class WebDriverFactory {
         }
     }
 
-    /**
-     * Общие настройки Chrome.
-     *
-     * @return настроенные ChromeOptions
-     */
     private ChromeOptions chromeOptions() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--window-size=1920,1080");

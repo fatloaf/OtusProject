@@ -15,25 +15,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Тесты управления подарками внутри списка желаний.
- * <p>
- * Проверяется критичная функциональность №4 (добавление подарка)
- * и №5 (резервирование подарка).
- * <p>
- * Известный дефект приложения: если не заполнить «Ссылку на магазин»,
- * фронтенд отправляет пустую строку storeUrl и сервер отвечает 403 —
- * поэтому в тестах ссылка заполняется всегда.
- */
 @DisplayName("Подарки в списке желаний")
 class GiftTest extends BaseTest {
 
     private static final String STORE_URL = "https://shop.example.com/product/1";
 
-    /**
-     * Добавленный подарок отображается на странице списка
-     * с корректными названием, описанием и ценой.
-     */
     @Test
     @DisplayName("Добавление подарка в список")
     void addGiftToWishList() {
@@ -57,10 +43,6 @@ class GiftTest extends BaseTest {
                 "Цена подарка на карточке не совпадает с введённой");
     }
 
-    /**
-     * Резервирование подарка отмечает его зарезервированным,
-     * а снятие резерва возвращает подарок в исходное состояние.
-     */
     @Test
     @DisplayName("Резервирование и снятие резерва подарка")
     void reserveAndUnreserveGift() {
