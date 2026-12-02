@@ -81,7 +81,7 @@ public final class WebDriverFactory {
 
     private ChromeOptions chromeOptions() {
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--window-size=1920,1080");
+        options.addArguments("--window-size=" + config.windowSize());
         if (config.headless()) {
             options.addArguments("--headless=new");
         }

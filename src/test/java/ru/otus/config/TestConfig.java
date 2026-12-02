@@ -58,6 +58,10 @@ public enum TestConfig {
         return Boolean.parseBoolean(get("headless"));
     }
 
+    public String windowSize() {
+        return get("window.size");
+    }
+
     public String remoteUrl() {
         String value = get("remote.url");
         return value == null ? "" : value;
