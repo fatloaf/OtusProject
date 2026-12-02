@@ -73,7 +73,7 @@ class GiftTest extends BaseTest {
 
     @Test
     @DisplayName("Добавление подарка без обязательных полей — форма не отправляется")
-    void addGiftWithEmptyFieldsShowsModal() {
+    void addGiftWithEmptyFieldsKeepsModalOpen() {
         WishList wishList = new WishList(
                 "Список с пустым подарком " + UUID.randomUUID().toString().substring(0, 8),
                 "Подготовка данных теста");

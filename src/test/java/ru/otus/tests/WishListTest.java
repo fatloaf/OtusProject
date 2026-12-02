@@ -58,7 +58,7 @@ class WishListTest extends BaseTest {
 
     @Test
     @DisplayName("Создание списка с пустым названием — форма не отправляется")
-    void createWishListWithEmptyNameShowsModal() {
+    void createWishListWithEmptyNameKeepsModalOpen() {
         WishListsPage wishListsPage = new LoginPage().login(config.username(), config.password());
 
         wishListsPage.openCreateModal();
