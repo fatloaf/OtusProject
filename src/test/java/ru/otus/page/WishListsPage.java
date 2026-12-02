@@ -30,17 +30,28 @@ public class WishListsPage extends BasePage {
 
     public WishListsPage createWishList(WishList wishList) {
         log.info("Создание списка желаний '{}'", wishList.getTitle());
-        click(CREATE_BUTTON);
-        waitForVisible(MODAL_TITLE);
-        type(MODAL_NAME_INPUT, wishList.getTitle());
-        if (wishList.getDescription() != null) {
-            type(MODAL_DESCRIPTION_TEXTAREA, wishList.getDescription());
-        }
-        click(MODAL_SUBMIT_BUTTON);
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(MODAL_TITLE));
+        openCreateModal();
+        fillCreateModal(wishList.getTitle(), wishList.getDescription());
+        submitCreateModal();
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".modal")));
         waitWishListVisible(wishList.getTitle());
         return this;
+    }
+
+    public void openCreateModal() {
+        click(CREATE_BUTTON);
+        waitForVisible(MODAL_TITLE);
+    }
+
+    public void fillCreateModal(String title, String description) {
+        type(MODAL_NAME_INPUT, title);
+        if (description != null) {
+            type(MODAL_DESCRIPTION_TEXTAREA, description);
+        }
+    }
+
+    public void submitCreateModal() {
+        click(MODAL_SUBMIT_BUTTON);
     }
 
     public WishListsPage deleteWishList(String title) {
@@ -66,6 +77,10 @@ public class WishListsPage extends BasePage {
 
     public boolean isPageHeadingVisible() {
         return isVisible(PAGE_HEADING);
+    }
+
+    public boolean isCreateModalVisible() {
+        return isVisible(MODAL_TITLE);
     }
 
     public boolean isWishListVisible(String title) {

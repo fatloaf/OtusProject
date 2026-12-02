@@ -9,6 +9,7 @@ import ru.otus.page.LoginPage;
 import ru.otus.page.RegisterPage;
 import ru.otus.page.WishListsPage;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Регистрация")
@@ -30,5 +31,17 @@ class RegistrationTest extends BaseTest {
 
         assertTrue(wishListsPage.isPageHeadingVisible(),
                 "Новый пользователь должен попасть в «Мои списки желаний» после входа");
+    }
+
+    @Test
+    @DisplayName("Регистрация с уже занятым именем — ошибка")
+    void registerWithExistingUsernameShowsError() {
+        RegisterPage registerPage = new RegisterPage();
+
+        RegisterPage result = registerPage.registerExpectingError(
+                config.username(), "occupied_" + UUID.randomUUID().toString().substring(0, 6) + "@example.com", "AnyPass123!");
+
+        assertEquals("Не удалось зарегистрировать пользователя", result.errorMessage(),
+                "Текст ошибки регистрации не совпал с ожидаемым");
     }
 }

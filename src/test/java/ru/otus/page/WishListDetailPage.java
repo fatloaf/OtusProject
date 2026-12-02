@@ -23,17 +23,28 @@ public class WishListDetailPage extends BasePage {
 
     public WishListDetailPage addGift(Gift gift) {
         log.info("Добавление подарка '{}' в список", gift.getName());
+        openAddGiftModal();
+        fillAddGiftModal(gift);
+        submitAddGiftModal();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".modal")));
+        waitGiftVisible(gift.getName());
+        return this;
+    }
+
+    public void openAddGiftModal() {
         click(ADD_GIFT_BUTTON);
         waitForVisible(MODAL_TITLE);
+    }
+
+    public void fillAddGiftModal(Gift gift) {
         type(MODAL_NAME_INPUT, gift.getName());
         type(MODAL_DESCRIPTION_TEXTAREA, gift.getDescription());
         type(MODAL_STORE_URL_INPUT, gift.getStoreUrl());
         type(MODAL_PRICE_INPUT, String.valueOf(gift.getPrice()));
+    }
+
+    public void submitAddGiftModal() {
         click(MODAL_SUBMIT_BUTTON);
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(MODAL_TITLE));
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".modal")));
-        waitGiftVisible(gift.getName());
-        return this;
     }
 
     public WishListDetailPage reserveGift(String giftName) {
@@ -73,6 +84,10 @@ public class WishListDetailPage extends BasePage {
         return findGiftCardByName(giftName)
                 .map(card -> card.getText().contains(RESERVED_MARK))
                 .orElse(false);
+    }
+
+    public boolean isAddGiftModalVisible() {
+        return isVisible(MODAL_TITLE);
     }
 
     private void waitGiftVisible(String giftName) {

@@ -55,4 +55,16 @@ class WishListTest extends BaseTest {
         assertFalse(wishListsPage.isWishListVisible(wishList.getTitle()),
                 "После удаления карточка списка не должна отображаться");
     }
+
+    @Test
+    @DisplayName("Создание списка с пустым названием — форма не отправляется")
+    void createWishListWithEmptyNameShowsModal() {
+        WishListsPage wishListsPage = new LoginPage().login(config.username(), config.password());
+
+        wishListsPage.openCreateModal();
+        wishListsPage.submitCreateModal();
+
+        assertTrue(wishListsPage.isCreateModalVisible(),
+                "Модальное окно должно остаться открытым при пустом обязательном названии");
+    }
 }

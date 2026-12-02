@@ -70,4 +70,23 @@ class GiftTest extends BaseTest {
         assertFalse(detailPage.isGiftReserved(gift.getName()),
                 "После снятия резерва признак «Подарок зарезервирован» должен исчезнуть");
     }
+
+    @Test
+    @DisplayName("Добавление подарка без обязательных полей — форма не отправляется")
+    void addGiftWithEmptyFieldsShowsModal() {
+        WishList wishList = new WishList(
+                "Список с пустым подарком " + UUID.randomUUID().toString().substring(0, 8),
+                "Подготовка данных теста");
+
+        WishListDetailPage detailPage = new LoginPage()
+                .login(config.username(), config.password())
+                .createWishList(wishList)
+                .openWishList(wishList.getTitle());
+
+        detailPage.openAddGiftModal();
+        detailPage.submitAddGiftModal();
+
+        assertTrue(detailPage.isAddGiftModalVisible(),
+                "Модальное окно должно остаться открытым при незаполненных обязательных полях");
+    }
 }
