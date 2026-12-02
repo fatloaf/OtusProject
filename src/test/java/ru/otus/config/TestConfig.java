@@ -43,23 +43,11 @@ public enum TestConfig {
     }
 
     public String username() {
-        return requireCredentials("user.username", "WISHLIST_USERNAME");
+        return get("user.username");
     }
 
     public String password() {
-        return requireCredentials("user.password", "WISHLIST_PASSWORD");
-    }
-
-    private String requireCredentials(String propertyKey, String envKey) {
-        String value = get(propertyKey);
-        if (value == null || value.isBlank()) {
-            value = System.getenv(envKey);
-        }
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Учётные данные не заданы. Укажите их через системное свойство -D"
-                    + propertyKey + "=... или переменную окружения " + envKey + "=...");
-        }
-        return value;
+        return get("user.password");
     }
 
     public String browser() {
